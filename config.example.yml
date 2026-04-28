@@ -1,0 +1,43 @@
+# Veto configuration
+#
+# Copy to one of:
+#   ~/.config/veto/config.yml   — global (applies to all projects)
+#   .claude/veto.yml            — project-specific (overrides global)
+#
+# Omit any section to use the built-in defaults shown here.
+
+# ── Budgets ────────────────────────────────────────────────────────────────
+# Dollar limits per window. Remove a key to disable that limit.
+budgets:
+  per_session: 5.00      # per Claude Code session (reset on /clear or restart)
+  per_day: 15.00         # rolling 24-hour window
+  per_5h_window: 8.00    # rolling 5-hour window
+
+# ── Enforcement mode ──────────────────────────────────────────────────────
+# What happens when spend exceeds a budget:
+#   allow   — track only, never block
+#   ask     — surface a confirmation prompt to the user
+#   deny    — hard-block with reason message
+#   degrade — rewrite Read inputs to hint a cheaper model (see degrade_to)
+mode: ask
+
+# Model to hint when mode is "degrade" (must exist in pricing/models.json)
+# degrade_to: claude-haiku-4-5
+
+# ── Notifications ─────────────────────────────────────────────────────────
+# Fire webhook(s) when spend crosses these fractions of each budget limit.
+thresholds:
+  notify_at: [0.5, 0.8, 0.95]
+
+# Slack webhook (optional). Set the env var named by url_env to your
+# Slack Incoming Webhook URL before starting Claude Code.
+# webhooks:
+#   - type: slack
+#     url_env: VETO_SLACK_WEBHOOK_URL
+
+# ── Attribution ───────────────────────────────────────────────────────────
+# Controls what `/veto:report` breaks spend down by.
+attribution:
+  by_subagent: true   # per spawned Agent call
+  by_tool: true       # per tool name (Bash, Read, Edit, …)
+  by_file: false      # per file path (Read/Edit targets) — verbose

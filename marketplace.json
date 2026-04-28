@@ -1,0 +1,14 @@
+{
+  "name": "veto-official",
+  "description": "Official marketplace for the Veto Claude Code plugin",
+  "plugins": [
+    {
+      "name": "veto",
+      "description": "Token + cost circuit breaker for Claude Code",
+      "source": {
+        "type": "github",
+        "repo": "rahulbhardwaj/veto"
+      }
+    }
+  ]
+}

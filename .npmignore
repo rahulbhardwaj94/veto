@@ -1,0 +1,8 @@
+src/
+coverage/
+tsconfig.json
+eslint.config.js
+vitest.config.ts
+.prettierrc
+.claude/
+marketplace.json

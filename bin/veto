@@ -1,0 +1,6 @@
+#!/bin/sh
+# Veto hook handler + CLI entry point.
+# CLAUDE_PLUGIN_ROOT is set by Claude Code when running as a plugin hook.
+# Fall back to the directory containing this script for direct invocations.
+PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+exec node "${PLUGIN_ROOT}/dist/cli.js" "$@"

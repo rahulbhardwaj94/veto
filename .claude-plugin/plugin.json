@@ -1,0 +1,13 @@
+{
+  "name": "veto",
+  "version": "0.1.0",
+  "description": "Token + cost circuit breaker for Claude Code. Meters every tool call, tracks spend against configurable budgets, and blocks before the bill arrives.",
+  "author": {
+    "name": "Rahul Bhardwaj",
+    "email": "rhlbhrdwj3@gmail.com"
+  },
+  "homepage": "https://github.com/rahulbhardwaj/veto",
+  "repository": "https://github.com/rahulbhardwaj/veto",
+  "license": "MIT",
+  "keywords": ["cost", "budget", "tokens", "circuit-breaker", "claude-code"]
+}
